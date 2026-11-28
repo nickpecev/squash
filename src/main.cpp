@@ -2,6 +2,7 @@
 #include <cstdint>
 #include <vector>
 #include "squash/encoding.hpp"
+#include "squash/varint.hpp"
 
 int main() {
     std::vector<int64_t> prices = {

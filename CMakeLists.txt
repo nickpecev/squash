@@ -8,7 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(squash
     src/main.cpp
     src/encoding.cpp
-    src/bitstream.cpp
+    src/varint.cpp
 )
 
 target_include_directories(squash PRIVATE include)
