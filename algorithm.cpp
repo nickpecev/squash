@@ -30,3 +30,20 @@ vector<int> decompress(const vector<int>& encoded) {
 
     return decoded;
 }
+
+int main() {
+    vector<int> prices = {
+        50, 52, 51, 53, 53
+    };
+
+    vector<int> compressed = compress(prices);
+    vector<int> decompressed = decompress(compressed);
+
+    for (int value : compressed) {
+        cout << value << " ";
+    }
+
+    cout << "\n";
+
+    cout << (prices == decompressed ? "PASS" : "FAIL");
+}
