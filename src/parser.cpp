@@ -47,4 +47,43 @@ namespace squash {
 
         return data;
     }
+
+    void writeCSV(
+        const MarketData& data,
+        const std::string& path
+    ) {
+        const std::size_t rows = data.timestamps.size();
+
+        if (data.prices.size() != rows ||
+            data.volumes.size() != rows) {
+            throw std::runtime_error(
+                "Market data columns have unequal lengths"
+            );
+        }
+
+        std::ofstream file(path);
+
+        if (!file.is_open()) {
+            throw std::runtime_error(
+                "Failed to open output CSV: " + path
+            );
+        }
+
+        file << "timestamp,price,volume\n";
+
+        for (std::size_t i = 0; i < rows; ++i) {
+            file << data.timestamps[i] << ","
+                << data.prices[i] << ","
+                << data.volumes[i] << "\n";
+        }
+
+        file.close();
+
+        if (!file) {
+            throw std::runtime_error(
+                "Failed to write CSV file"
+            );
+        }
+    }
+
 }
