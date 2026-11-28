@@ -13,5 +13,5 @@ namespace squash {
     );
 
     uint64_t zigzagEncode(int64_t value);
-    uint64_t zigzagDecode(uint64_t value);
+    int64_t zigzagDecode(uint64_t value);
 }
