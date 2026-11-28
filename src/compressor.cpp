@@ -19,4 +19,19 @@ std::vector<uint8_t> compressColumn(
     return compressed;
 }
 
+std::vector<int64_t> decompressColumn(
+    const std::vector<uint8_t>& data
+) {
+    std::vector<int64_t> deltas;
+    std::size_t offset = 0;
+
+    while (offset < data.size()) {
+        uint64_t encoded = varintDecode(data, offset);
+        int64_t delta = zigzagDecode(encoded);
+        deltas.push_back(delta);
+    }
+
+    return deltaDecode(deltas);
+}
+
 }
