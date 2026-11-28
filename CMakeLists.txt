@@ -10,6 +10,8 @@ add_executable(squash
     src/encoding.cpp
     src/varint.cpp
     src/compressor.cpp
+    src/format.cpp
+    src/parser.cpp
 )
 
 target_include_directories(squash PRIVATE include)
