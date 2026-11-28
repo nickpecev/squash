@@ -10,7 +10,7 @@ vector<int> compress(const vector<int>& data) {
 
     encoded.push_back(data[0]);
 
-    for (int i = 1; i < data.size(); i++) {
+    for (size_t i = 1; i < data.size(); i++) {
         encoded.push_back(data[i] - data[i - 1]);
     }
 
@@ -24,7 +24,7 @@ vector<int> decompress(const vector<int>& encoded) {
 
     decoded.push_back(encoded[0]);
 
-    for (int i = 0; i < encoded.size(); i++) {
+    for (size_t i = 1; i < encoded.size(); i++) {
         decoded.push_back(decoded.back() + encoded[i]);
     }
 
