@@ -14,4 +14,11 @@ namespace squash {
 
     uint64_t zigzagEncode(int64_t value);
     int64_t zigzagDecode(uint64_t value);
+
+    std::vector<int64_t> deltaOfDeltaEncode(
+        const std::vector<int64_t>& data
+    );
+    std::vector<int64_t> deltaOfDeltaDecode(
+        const std::vector<int64_t>& data
+    );
 }

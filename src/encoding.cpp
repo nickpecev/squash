@@ -49,4 +49,46 @@ int64_t zigzagDecode(uint64_t value) {
     return toSigned((value >> 1) ^ signMask);
 }
 
+std::vector<int64_t> deltaOfDeltaEncode(
+    const std::vector<int64_t>& data
+) {
+    if (data.size() < 2) return data;
+
+    std::vector<int64_t> encoded(data.size());
+
+    encoded[0] = data[0];
+    encoded[1] = data[1] - data[0];
+
+    for (size_t i = 2; i < data.size(); i++) {
+        int64_t previousDelta = data[i - 1] - data[i - 2];
+        int64_t currentDelta = data[i] - data[i - 1];
+
+        encoded[i] = currentDelta - previousDelta;
+    }
+
+    return encoded;
+}
+
+std::vector<int64_t> deltaOfDeltaDecode(
+    const std::vector<int64_t>& data
+) {
+    if (data.size() < 2) return data;
+
+    std::vector<int64_t> decoded(data.size());
+
+    decoded[0] = data[0];
+    decoded[1] = data[0] + data[1];
+
+    int64_t previousDelta = data[1];
+
+    for (std::size_t i = 2; i < data.size(); i++) {
+        int64_t currentDelta = previousDelta + data[i];
+        decoded[i] = decoded[i - 1] + currentDelta;
+        
+        previousDelta = currentDelta;
+    }
+
+    return decoded;
+}
+
 }
